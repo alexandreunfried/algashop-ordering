@@ -9,7 +9,7 @@ public class CustomerUpdateInputTestDataBuilder {
 				.firstName("Matt")
 				.lastName("Damon")
 				.phone("123-321-1112")
-				.promotionNotificationAllowed(true)
+				.promotionNotificationsAllowed(true)
 				.address(AddressData.builder()
 						.street("Amphitheatre Parkway")
 						.number("1600")

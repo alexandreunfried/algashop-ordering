@@ -52,7 +52,7 @@ public class CustomerManagementApplicationService {
 		customer.changeName(new FullName(input.getFirstName(), input.getLastName()));
 		customer.changePhone(new Phone(input.getPhone()));
 
-		if (Boolean.TRUE.equals(input.getPromotionNotificationAllowed())) {
+		if (Boolean.TRUE.equals(input.getPromotionNotificationsAllowed())) {
 			customer.enablePromotionNotifications();
 		} else {
 			customer.disablePromotionNotifications();
