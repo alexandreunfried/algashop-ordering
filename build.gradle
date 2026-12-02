@@ -1,8 +1,9 @@
 plugins {
 	id 'idea'
 	id 'java'
-	id 'org.springframework.boot' version '3.5.4'
+	id 'org.springframework.boot' version '3.5.5'
 	id 'io.spring.dependency-management' version '1.1.7'
+	id 'org.springframework.cloud.contract' version '4.3.0'
 }
 
 group = 'com.algaworks.algashop'
@@ -25,6 +26,16 @@ repositories {
 	mavenCentral()
 }
 
+ext {
+	set('springCloudVersion', "2025.0.0")
+}
+
+dependencyManagement {
+	imports {
+		mavenBom "org.springframework.cloud:spring-cloud-dependencies:${springCloudVersion}"
+	}
+}
+
 dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-web'
 	implementation 'commons-validator:commons-validator:1.10.0'
@@ -36,6 +47,7 @@ dependencies {
 	runtimeOnly 'com.h2database:h2'
 	compileOnly 'org.projectlombok:lombok'
 	annotationProcessor 'org.projectlombok:lombok'
+	testImplementation 'org.springframework.cloud:spring-cloud-starter-contract-verifier'
 	testImplementation 'io.rest-assured:rest-assured'
 	testImplementation 'io.rest-assured:spring-mock-mvc'
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
@@ -44,6 +56,14 @@ dependencies {
 	testCompileOnly("org.projectlombok:lombok")
 	testAnnotationProcessor("org.projectlombok:lombok")
 	mockitoAgent('org.mockito:mockito-core:5.14.2') {transitive = false}
+}
+
+contracts {
+	packageWithBaseClasses = "com.algaworks.algashop.ordering.contract.base"
+}
+
+tasks.named('contractTest') {
+	useJUnitPlatform()
 }
 
 tasks.named('test') {
@@ -58,7 +78,7 @@ test {
 }
 
 tasks.named('check') {
-	dependsOn(test, integrationTest)
+	dependsOn(test, contractTest, integrationTest)
 }
 
 tasks.register('integrationTest', Test) {
